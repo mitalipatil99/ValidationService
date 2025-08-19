@@ -6,6 +6,8 @@ import com.transactions.demo.parser.CSVParser;
 import com.transactions.demo.parser.JSONParser;
 import com.transactions.demo.parser.TransactionParser;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.io.Resource;
@@ -20,6 +22,7 @@ import java.nio.file.Path;
 
 @Component
 public class ValidationRunner implements CommandLineRunner {
+    private static final Logger log = LoggerFactory.getLogger(ValidationRunner.class);
     private final ValidationService service;
     private final String outputPath;
 
@@ -33,6 +36,7 @@ public class ValidationRunner implements CommandLineRunner {
         Path outputFolder = Path.of(outputPath);
         if (!Files.exists(outputFolder)) {
             Files.createDirectory(outputFolder);
+            log.info("Created output folder: {}", outputFolder.toAbsolutePath());
         }
         // load all files under /resources/input/
         PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
@@ -62,7 +66,7 @@ public class ValidationRunner implements CommandLineRunner {
                     }
                 }
 
-                System.out.println("Report written to: " + outputPath.toAbsolutePath());
+                log.info("Report written to: {}", outputFolder.toAbsolutePath());
             }
             catch(Exception e){
                 System.out.println(e.getMessage());
